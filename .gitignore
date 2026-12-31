@@ -59,4 +59,5 @@ Thumbs.db
 runtime-data/
 releases/
 output/pdf/
+output/evidence/
 tmp/pdfs/
