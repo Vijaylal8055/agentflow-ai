@@ -54,3 +54,10 @@ This is a summary of visible activity, not a full conversation transcript. No to
 - Local Pytest returned 11 passed and one PostgreSQL test skipped.
 - GitHub Actions run 52893952323 passed 12 tests with a disposable PostgreSQL service, including migration and persistence.
 - A hosted Supabase project connection has not been tested.
+
+## Deployment follow-up
+
+- The user requested Streamlit deployment, then live Groq integration and a scheduled availability workflow.
+- Added the Streamlit interface, separate PostgreSQL demo schema, optional Groq inference, and GitHub Actions availability checks.
+- The user supplied Supabase query results and a screenshot of the configured interface. The user also reported Groq usage, though the workflow rows do not identify the provider or model.
+- The working guide PDF and its source were added to the repository. See [deployment verification](13-deployment-verification.md) for observed checks and limits.
