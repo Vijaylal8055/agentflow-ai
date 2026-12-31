@@ -1,0 +1,59 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local credentials and key files
+.secrets/
+secrets/
+.aws/
+.azure/
+.ssh/
+.npmrc
+.pypirc
+.netrc
+credentials*.json
+secrets*.json
+secrets*.yaml
+secrets*.yml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# JavaScript and builds
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Editors and temporary files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Local databases and generated runtime data
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+runtime-data/
+releases/
