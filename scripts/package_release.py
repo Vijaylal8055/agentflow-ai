@@ -16,7 +16,8 @@ def main() -> None:
         "README.md", "AGENTS.md", ".env.example", ".gitignore", "pyproject.toml",
         "streamlit_app.py", "requirements.txt",
         "frontend/package.json", "frontend/package-lock.json", "frontend/index.html",
-        "frontend/vite.config.js", "scripts/package_release.py", "scripts/generate_guide.py", "docs/run-release.md",
+        "frontend/vite.config.js", "scripts/package_release.py", "scripts/generate_guide.py",
+        "docs/run-release.md", "docs/agentflow-ai-working-guide.pdf",
     )]
     files.extend((ROOT / "backend").rglob("*.py"))
     files.extend((ROOT / "tests").rglob("*.py"))

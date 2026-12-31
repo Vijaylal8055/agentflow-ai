@@ -12,7 +12,7 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Table, T
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "working-guide.md"
-OUTPUT = ROOT / "output" / "pdf" / "agentflow-ai-working-guide.pdf"
+OUTPUT = ROOT / "docs" / "agentflow-ai-working-guide.pdf"
 INK = colors.HexColor("#172B4D")
 TEAL = colors.HexColor("#087E83")
 MUTED = colors.HexColor("#50647A")

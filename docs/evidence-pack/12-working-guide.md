@@ -13,4 +13,4 @@ The README and Streamlit deployment notes now describe the current inference mod
 - The release archive was generated and passed the Python zipfile integrity check.
 - The five-page PDF was rendered with Poppler and all five pages were visually inspected. Poppler reported missing Symbol and ArialUnicode display fonts, while the guide's text rendered legibly.
 
-The PDF is a generated local artifact. Its Markdown source and generation script are tracked in Git.
+The finished PDF is included under `docs/` alongside its Markdown source and generation script.

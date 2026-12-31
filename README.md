@@ -98,14 +98,14 @@ Open the URL printed by Vite. API documentation is at [localhost:8000/docs](http
 
 ### Generate the PDF guide
 
-The editable guide is [docs/working-guide.md](docs/working-guide.md). From the project root, install the optional PDF dependency and render the guide.
+Read the [AgentFlow AI working guide (PDF)](docs/agentflow-ai-working-guide.pdf) or edit the [Markdown source](docs/working-guide.md). From the project root, install the optional PDF dependency and render the guide.
 
 ```cmd
 .venv\Scripts\python.exe -m pip install reportlab
 .venv\Scripts\python.exe scripts\generate_guide.py
 ```
 
-The PDF is written to `output/pdf/agentflow-ai-working-guide.pdf`. Generated PDFs stay outside Git.
+The PDF is written to `docs/agentflow-ai-working-guide.pdf`. Commit the updated PDF with its source when revising the guide.
 
 ## Project status
 
