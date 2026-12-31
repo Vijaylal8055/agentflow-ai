@@ -48,3 +48,9 @@ This is a summary of visible activity, not a full conversation transcript. No to
 - A live Groq workflow completed using bundled sample notes and a temporary database.
 - The browser demo verified plan generation, approval, rejection, result display, and note creation.
 - The local-only server was stopped after verification. No credential was saved to the repository.
+
+## Supabase integration
+- Added optional PostgreSQL persistence and a SQLite copy command, retaining SQLite as the default.
+- Local Pytest returned 11 passed and one PostgreSQL test skipped.
+- GitHub Actions run 52893952323 passed 12 tests with a disposable PostgreSQL service, including migration and persistence.
+- A hosted Supabase project connection has not been tested.

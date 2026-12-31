@@ -28,3 +28,5 @@ Clear `DATABASE_URL` and restart the backend. The app uses `DATABASE_PATH` or th
 Normal tests use temporary SQLite databases. To run the PostgreSQL integration test locally, set `TEST_DATABASE_URL` to a disposable PostgreSQL database and run Pytest. GitHub Actions runs this test against a temporary PostgreSQL service.
 
 The application currently supports one backend process per database. A live Supabase project connection requires your project configuration.
+
+The [PostgreSQL CI run](https://github.com/Vijaylal8055/agentflow-ai/actions/runs/52893952323) passed 12 tests, including PostgreSQL persistence and SQLite-to-PostgreSQL copying. This used a disposable PostgreSQL service. A hosted Supabase connection has not been tested yet.
