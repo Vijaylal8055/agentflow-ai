@@ -13,6 +13,5 @@ Functional review of workflow lifecycle, persistence, input handling, inference 
 - The Vite production build completed successfully.
 
 ## Remaining limits
-- Interactive browser verification was blocked by local connection timeouts in Stage 4.
-- Live Groq inference has not been verified. The model-list request succeeded, but the originally preferred model was unavailable.
+- At review time, browser verification and live Groq inference were pending. Follow-up verification succeeded for the demo browser flow and a live Groq API workflow. See the testing report.
 - The application is intended for a single local user and one backend process per database.

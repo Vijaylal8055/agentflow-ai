@@ -43,3 +43,8 @@ This is a summary of visible activity, not a full conversation transcript. No to
 - Local checks returned 9 passed, a successful frontend build, and a valid release ZIP.
 - GitHub CLI authorization was refreshed for workflow publication.
 - GitHub Actions run 52892193380 succeeded, including release artifact upload.
+
+## Follow-up verification
+- A live Groq workflow completed using bundled sample notes and a temporary database.
+- The browser demo verified plan generation, approval, rejection, result display, and note creation.
+- The local-only server was stopped after verification. No credential was saved to the repository.

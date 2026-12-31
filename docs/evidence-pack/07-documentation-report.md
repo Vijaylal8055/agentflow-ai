@@ -10,4 +10,4 @@
 Documentation was checked against the current API routes, settings, models, and workflow service. The guide describes the single-process local deployment and the distinction between demo and Groq modes.
 
 ## Limits
-Live Groq inference and interactive browser verification remain unverified. Documentation describes the implemented local workflow and does not claim a public deployment.
+Documentation describes the implemented local workflow and does not claim a public deployment. Follow-up Groq and browser verification results are recorded in the testing report.

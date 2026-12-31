@@ -62,7 +62,7 @@ npm --prefix frontend run build
 ```
 
 ## Project status and roadmap
-The local demonstration and initial backend and frontend are implemented. Automated backend tests and the frontend build have passed locally. GitHub Actions is configured to repeat checks and package the release. Live Groq inference and interactive browser verification remain unverified. The challenge stages are Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Stage-specific evidence is in `docs/evidence-pack/`.
+The local application is implemented. Backend tests, frontend builds, and GitHub Actions checks have passed. A live Groq workflow and the browser demo flow were also verified. The challenge stages are Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Stage-specific evidence is in `docs/evidence-pack/`.
 
 ## Local data
 SQLite data is created under `runtime-data/` by default. The vector index is rebuilt from stored notes during retrieval. The offline demo uses deterministic text ranking and does not call Groq or load an embedding model.
