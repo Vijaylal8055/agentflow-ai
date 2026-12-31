@@ -4,7 +4,7 @@
 Build an autonomous multi-agent workflow automation platform that accepts natural-language instructions, plans tasks, coordinates specialized agents, executes approved workflows, and delivers structured results.
 
 ## Stack
-React and Vite, Python and FastAPI, Groq API Free Tier, LangGraph, SQLite, FAISS, Sentence Transformers, Pytest, Git, GitHub, and GitHub Actions. Prefer free and open-source dependencies. Do not require local LLMs or paid services.
+React and Vite, Python and FastAPI, Groq API Free Tier, LangGraph, SQLite or Supabase PostgreSQL, FAISS, Sentence Transformers, Pytest, Git, GitHub, and GitHub Actions. Prefer free and open-source dependencies. Do not require local LLMs or paid services.
 
 ## Architecture and coding standards
 - Keep backend modules focused on agents, API, core logic, and database responsibilities.

@@ -14,11 +14,11 @@ Multi-step tasks require coordination across planning, context gathering, and re
 - Submit an instruction and review a proposed plan.
 - Approve or reject a workflow and inspect its structured result.
 - Add project notes and retrieve relevant context.
-- Browse workflow history stored in SQLite.
+- Browse workflow history stored in SQLite or Supabase PostgreSQL.
 - Run an offline demonstration or use Groq for inference.
 
 ## Stack and architecture
-React and Vite communicate with FastAPI. A LangGraph coordinator routes retrieval and summarization steps. Groq provides inference, SQLite stores workflows and notes, and FAISS searches Sentence Transformers embeddings. Pytest covers backend behavior. GitHub Actions automation is planned for a later stage.
+React and Vite communicate with FastAPI. A LangGraph coordinator routes retrieval and summarization steps. Groq provides inference, SQLite or PostgreSQL stores workflows and notes, and FAISS searches Sentence Transformers embeddings. Pytest and GitHub Actions cover backend behavior and builds.
 
 The planner proposes the supported steps, the coordinator enforces approval, the retrieval agent selects notes, and the result agent produces a brief with source IDs.
 
@@ -51,6 +51,7 @@ Open the URL printed by Vite. Generate a plan for the prefilled instruction, the
 ## Further documentation
 - [Architecture](docs/architecture.md)
 - [API reference](docs/api.md)
+- [Supabase setup and migration](docs/supabase.md)
 - [Usage and troubleshooting](docs/usage.md)
 - [Run and build the local release](docs/run-release.md)
 - [Codex Challenge evidence](docs/evidence-pack/)
@@ -65,6 +66,6 @@ npm --prefix frontend run build
 The local application is implemented. Backend tests, frontend builds, and GitHub Actions checks have passed. A live Groq workflow and the browser demo flow were also verified. The challenge stages are Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Stage-specific evidence is in `docs/evidence-pack/`.
 
 ## Local data
-SQLite data is created under `runtime-data/` by default. The vector index is rebuilt from stored notes during retrieval. The offline demo uses deterministic text ranking and does not call Groq or load an embedding model.
+SQLite data is created under `runtime-data/` by default. Set `DATABASE_URL` to use Supabase PostgreSQL instead. The vector index is rebuilt from stored notes during retrieval. The offline demo uses deterministic text ranking and does not call Groq or load an embedding model.
 
 Run one backend process per local database. On startup, workflows left running by an interrupted process are marked failed so a new plan can be created.

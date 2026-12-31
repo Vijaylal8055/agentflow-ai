@@ -14,7 +14,7 @@ from backend.database.store import Store
 def create_app(settings: Settings | None = None, service: WorkflowService | None = None) -> FastAPI:
     settings = settings or Settings()
     if service is None:
-        store = Store(settings.database_path)
+        store = Store(settings.database_path, database_url=settings.database_url)
         store.seed()
         store.recover_interrupted()
         inference = DemoInference() if settings.demo_mode else GroqInference(settings)
