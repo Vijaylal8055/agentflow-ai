@@ -15,3 +15,4 @@ def test_streamlit_demo_workflow(monkeypatch, tmp_path):
     next(button for button in app.button if button.label == "Approve and run").click().run()
     assert not app.exception
     assert any(heading.value == "Structured brief" for heading in app.subheader)
+    assert any(caption.value == "Inference provider: Demo" for caption in app.caption)

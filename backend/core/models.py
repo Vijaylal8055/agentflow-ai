@@ -23,6 +23,8 @@ class Brief(BaseModel):
     summary: str = Field(min_length=1, max_length=10000)
     key_points: list[str] = Field(min_length=1, max_length=20)
     source_ids: list[str] = Field(min_length=1, max_length=20)
+    provider: Literal["demo", "groq"] | None = None
+    model: str | None = None
 
 
 class Instruction(BaseModel):

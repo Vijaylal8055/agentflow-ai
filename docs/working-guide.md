@@ -78,7 +78,7 @@ A completed row with a result confirms that the workflow was saved. A failed row
 
 Open [Groq Console](https://console.groq.com/) and compare usage timestamps and the model with the new run. A normal live run makes one request for planning and one for summarization. Retries can add requests.
 
-Workflow rows currently do not record the provider or model. A completed brief by itself cannot prove that Groq was used. Without a Groq key, the app uses deterministic demo inference.
+New briefs record the inference provider and requested model in the result. Older rows may lack these fields. Compare console usage for independent confirmation. Without a Groq key, the app uses deterministic demo inference.
 
 <!-- pagebreak -->
 

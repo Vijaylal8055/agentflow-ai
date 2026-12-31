@@ -22,7 +22,7 @@ class DemoInference:
     def summarize(self, instruction: str, documents: list[Document]) -> Brief:
         return Brief(summary=" ".join(doc.text for doc in documents)[:10000],
                      key_points=[doc.text[:500] for doc in documents],
-                     source_ids=[doc.id for doc in documents])
+                     source_ids=[doc.id for doc in documents], provider="demo")
 
 
 class GroqInference:
@@ -67,6 +67,7 @@ class GroqInference:
                 "documents": [doc.model_dump() for doc in documents],
             })
         try:
-            return Brief.model_validate(data)
+            brief = Brief.model_validate(data)
+            return brief.model_copy(update={"provider": "groq", "model": self.settings.groq_model})
         except ValueError as exc:
             raise WorkflowError("The generated brief was invalid. Try again.") from exc

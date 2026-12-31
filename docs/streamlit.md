@@ -20,7 +20,7 @@ The model defaults to `openai/gpt-oss-20b` if omitted. Without a key the app use
 
 ## Verify a workflow
 
-Generate a plan, approve it, and inspect the brief. In Supabase Table Editor select `agentflow_streamlit_demo` to view `documents` and `workflows`. Compare the run time with Groq Console usage to verify live calls. Stored workflow rows do not record the provider or model.
+Generate a plan, approve it, and inspect the brief. In Supabase Table Editor select `agentflow_streamlit_demo` to view `documents` and `workflows`. New brief results include the provider and requested model. Older rows may lack these fields. Compare the run time with Groq Console usage to verify live calls.
 
 The app shares notes and workflow history with visitors. Use sample data only. Generating a plan sends the instruction to Groq. Approval sends the instruction and selected notes.
 

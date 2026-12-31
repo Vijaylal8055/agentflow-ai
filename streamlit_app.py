@@ -95,6 +95,12 @@ with workflow_tab:
             st.error(flow.error)
         if flow.result:
             st.subheader("Structured brief")
+            if flow.result.provider:
+                st.caption("Inference provider: " + flow.result.provider.title())
+                if flow.result.model:
+                    st.caption("Requested model: " + flow.result.model)
+            else:
+                st.caption("Inference provider and model were not recorded for this older brief.")
             st.write(flow.result.summary)
             st.write("**Key points**")
             for point in flow.result.key_points:

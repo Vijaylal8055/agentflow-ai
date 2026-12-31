@@ -29,6 +29,9 @@ def test_streamlit_uses_groq_for_plan_and_approved_brief(monkeypatch, tmp_path):
     result = service.approve(flow.id)
     assert result.state == "completed"
     assert result.result.summary == "Launch brief"
+    assert result.result.provider == "groq"
+    assert result.result.model == "test-model"
+    assert service.get(flow.id).result.model == "test-model"
     assert len(calls) == 2
     assert calls[1]["documents"]
 

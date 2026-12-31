@@ -81,7 +81,7 @@ Open the URL printed by Vite. API documentation is at [localhost:8000/docs](http
 
 - Run backend tests with `.venv\Scripts\python.exe -m pytest -q` and build the frontend with `npm --prefix frontend run build`.
 - In Supabase Table Editor, select `agentflow_streamlit_demo` to view `documents` and `workflows`.
-- Check the Groq Console usage timestamps and model after generating and approving a fresh workflow. A completed row alone does not identify the inference provider.
+- New briefs show the inference provider and requested model. Older rows may lack these fields. Compare Groq Console usage timestamps for independent confirmation.
 - If the app sleeps, open its URL and use Streamlit's wake-up prompt. The [scheduled availability check](.github/workflows/streamlit-uptime.yml) runs every six hours and cannot guarantee continuous uptime.
 - For configuration errors, check the app's Streamlit Secrets and reboot after changes. For rate limits, wait before retrying.
 
