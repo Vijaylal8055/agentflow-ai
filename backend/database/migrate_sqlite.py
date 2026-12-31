@@ -42,7 +42,7 @@ def main() -> None:
     settings = Settings()
     if not settings.database_url:
         parser.error("Set DATABASE_URL to the target PostgreSQL connection URL.")
-    target = Store(settings.database_path, database_url=settings.database_url)
+    target = Store(settings.database_path, database_url=settings.database_url, schema=settings.database_schema)
     try:
         counts = copy_sqlite(args.source, target)
         print(f"Migration complete. Inserted {counts['inserted']}, unchanged {counts['unchanged']}.")

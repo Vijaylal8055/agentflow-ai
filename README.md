@@ -52,6 +52,7 @@ Open the URL printed by Vite. Generate a plan for the prefilled instruction, the
 - [Architecture](docs/architecture.md)
 - [API reference](docs/api.md)
 - [Supabase setup and migration](docs/supabase.md)
+- [Streamlit deployment](docs/streamlit.md)
 - [Usage and troubleshooting](docs/usage.md)
 - [Run and build the local release](docs/run-release.md)
 - [Codex Challenge evidence](docs/evidence-pack/)

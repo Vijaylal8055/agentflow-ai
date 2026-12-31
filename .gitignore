@@ -12,6 +12,7 @@ secrets/
 .npmrc
 .pypirc
 .netrc
+.streamlit/secrets.toml
 credentials*.json
 secrets*.json
 secrets*.yaml

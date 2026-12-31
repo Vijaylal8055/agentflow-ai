@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from pathlib import Path
+import re
 from uuid import uuid4
 
 from sqlalchemy import Column, MetaData, Table, Text, create_engine, insert, select, update
@@ -40,8 +41,11 @@ def now() -> str:
 
 
 class Store:
-    def __init__(self, path: Path | None = None, *, database_url: str = ""):
+    def __init__(self, path: Path | None = None, *, database_url: str = "",
+                 schema: str = "agentflow"):
         if database_url:
+            if not re.fullmatch(r"agentflow(?:_[a-z0-9_]+)?", schema) or len(schema) > 63:
+                raise ValueError("Database schema must be an AgentFlow schema name.")
             url = make_url(database_url)
             if url.get_backend_name() not in {"postgres", "postgresql"}:
                 raise ValueError("DATABASE_URL must be a PostgreSQL connection URL.")
@@ -49,8 +53,8 @@ class Store:
             engine = create_engine(
                 url, poolclass=NullPool, connect_args={"prepare_threshold": None})
             with engine.begin() as db:
-                db.execute(CreateSchema("agentflow", if_not_exists=True))
-            self.engine = engine.execution_options(schema_translate_map={None: "agentflow"})
+                db.execute(CreateSchema(schema, if_not_exists=True))
+            self.engine = engine.execution_options(schema_translate_map={None: schema})
         else:
             if path is None:
                 raise ValueError("A SQLite path or PostgreSQL URL is required.")

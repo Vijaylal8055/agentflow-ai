@@ -14,6 +14,7 @@ def main() -> None:
 
     files = [ROOT / name for name in (
         "README.md", "AGENTS.md", ".env.example", ".gitignore", "pyproject.toml",
+        "streamlit_app.py", "requirements.txt",
         "frontend/package.json", "frontend/package-lock.json", "frontend/index.html",
         "frontend/vite.config.js", "scripts/package_release.py", "docs/run-release.md",
     )]
