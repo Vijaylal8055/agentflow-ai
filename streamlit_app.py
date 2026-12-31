@@ -12,7 +12,7 @@ st.info("Public demo · Plans, notes, and results are shared in this workspace. 
 
 
 @st.cache_resource
-def get_service():
+def get_service(cache_revision: str):
     settings = Settings()
     try:
         cloud_url = st.secrets.get("DATABASE_URL", "")
@@ -33,7 +33,7 @@ def get_service():
 
 
 try:
-    service, using_postgres, using_groq = get_service()
+    service, using_postgres, using_groq = get_service("brief-metadata-v2")
 except Exception:
     st.error("The database could not be opened. Check the deployment's database configuration.")
     st.stop()
@@ -95,10 +95,12 @@ with workflow_tab:
             st.error(flow.error)
         if flow.result:
             st.subheader("Structured brief")
-            if flow.result.provider:
-                st.caption("Inference provider: " + flow.result.provider.title())
-                if flow.result.model:
-                    st.caption("Requested model: " + flow.result.model)
+            provider = getattr(flow.result, "provider", None)
+            model = getattr(flow.result, "model", None)
+            if provider:
+                st.caption("Inference provider: " + provider.title())
+                if model:
+                    st.caption("Requested model: " + model)
             else:
                 st.caption("Inference provider and model were not recorded for this older brief.")
             st.write(flow.result.summary)

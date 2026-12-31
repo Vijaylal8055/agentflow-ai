@@ -1,6 +1,8 @@
 from pathlib import Path
+from types import SimpleNamespace
 
 from streamlit.testing.v1 import AppTest
+from backend.database.store import Store
 
 
 def test_streamlit_demo_workflow(monkeypatch, tmp_path):
@@ -16,3 +18,19 @@ def test_streamlit_demo_workflow(monkeypatch, tmp_path):
     assert not app.exception
     assert any(heading.value == "Structured brief" for heading in app.subheader)
     assert any(caption.value == "Inference provider: Demo" for caption in app.caption)
+
+    decode = Store.decode
+
+    def decode_legacy(row):
+        flow = decode(row)
+        if flow.result:
+            brief = flow.result
+            legacy = SimpleNamespace(summary=brief.summary, key_points=brief.key_points,
+                                     source_ids=brief.source_ids)
+            return flow.model_copy(update={"result": legacy})
+        return flow
+
+    monkeypatch.setattr(Store, "decode", staticmethod(decode_legacy))
+    app.run()
+    assert not app.exception
+    assert any("not recorded for this older brief" in caption.value for caption in app.caption)
