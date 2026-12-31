@@ -1,72 +1,112 @@
 # AgentFlow AI
 
 [![Build and test](https://github.com/Vijaylal8055/agentflow-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Vijaylal8055/agentflow-ai/actions/workflows/ci.yml)
+[![Streamlit availability](https://github.com/Vijaylal8055/agentflow-ai/actions/workflows/streamlit-uptime.yml/badge.svg)](https://github.com/Vijaylal8055/agentflow-ai/actions/workflows/streamlit-uptime.yml)
 
-Autonomous Multi-Agent Workflow Automation Platform
+AgentFlow AI turns a natural-language instruction into a proposed workflow, waits for approval, and produces a structured brief from project notes.
 
-## Overview
-AgentFlow AI turns natural-language instructions into a proposed workflow, requests approval, and produces a structured brief from project notes.
+**Live demo** · [Open AgentFlow AI on Streamlit](https://agentflow-ai-agent.streamlit.app/)
 
-## Problem and solution
-Multi-step tasks require coordination across planning, context gathering, and reporting. AgentFlow provides a local web console and a bounded agent workflow with visible approval and persistent results.
+## Quick start on the live app
 
-## Features
-- Submit an instruction and review a proposed plan.
-- Approve or reject a workflow and inspect its structured result.
-- Add project notes and retrieve relevant context.
-- Browse workflow history stored in SQLite or Supabase PostgreSQL.
-- Run an offline demonstration or use Groq for inference.
+1. Open **Project notes** to inspect the sample notes or add a sample note.
+2. In **Workflows**, enter an instruction and select **Generate plan**.
+3. Review the steps, then select **Approve and run** or **Reject**.
+4. For a completed run, inspect the brief, key points, and sources. Select an earlier workflow from history to revisit it.
 
-## Stack and architecture
-React and Vite communicate with FastAPI. A LangGraph coordinator routes retrieval and summarization steps. Groq provides inference, SQLite or PostgreSQL stores workflows and notes, and FAISS searches Sentence Transformers embeddings. Pytest and GitHub Actions cover backend behavior and builds.
+The public demo shares notes and workflow history with visitors. Use sample data only. With Groq enabled, instructions and selected notes are sent to Groq during the corresponding steps.
 
-The planner proposes the supported steps, the coordinator enforces approval, the retrieval agent selects notes, and the result agent produces a brief with source IDs.
+## How it works
 
-## Local setup
-Use Python 3.11 or newer and Node.js with npm. From the project root in PowerShell run
+Streamlit provides the hosted interface. The same workflow service also powers the React/Vite and FastAPI console. LangGraph coordinates retrieval and summarization after approval. PostgreSQL on Supabase stores the hosted demo's notes and workflows in the `agentflow_streamlit_demo` schema. The Streamlit interface uses lightweight text ranking. The separate FastAPI console can use FAISS and Sentence Transformers for retrieval.
 
-```powershell
+Groq generates plans and briefs when an API key is configured. Without one, Streamlit uses deterministic demo inference. The default Groq model is `openai/gpt-oss-20b`. The interface shows which mode is configured.
+
+## Deploy on Streamlit Community Cloud
+
+1. Create a Supabase project and copy its PostgreSQL session-pooler connection string.
+2. Create a Streamlit Community Cloud app from `Vijaylal8055/agentflow-ai`, branch `main`, file `streamlit_app.py`.
+3. In **Advanced settings → Secrets**, enter the following TOML with your own values. Preserve these values in Streamlit settings when updating the app.
+
+```toml
+DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/postgres"
+GROQ_API_KEY = "your_groq_api_key"
+GROQ_MODEL = "openai/gpt-oss-20b"
+```
+
+4. Deploy. The app creates its schema and tables and seeds sample notes on startup. Run a workflow and confirm its completed row in Supabase.
+
+Keep real values in the deployment's secrets settings and local `.env` only. Without `DATABASE_URL`, the app uses SQLite, whose cloud storage may be temporary. See [Streamlit deployment](docs/streamlit.md) and [Supabase setup](docs/supabase.md).
+
+## Run Streamlit locally
+
+Install Python 3.11 or newer. These commands use Windows Command Prompt (CMD) from the project root.
+
+```cmd
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[test]"
-npm --prefix frontend install
-Copy-Item .env.example .env
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
-The example enables `DEMO_MODE=true` for a deterministic local demonstration. To use Groq, set `DEMO_MODE=false`, supply your own `GROQ_API_KEY`, and set `GROQ_MODEL` to a model available to your account. Keep .env local. The first vector search may download the Sentence Transformers embedding model.
+The local default is SQLite and demo inference. To use Groq or Supabase locally, configure the corresponding variables in a local `.env` or Streamlit secrets file. Restart Streamlit after changing settings.
 
-Start the backend from the project root in one terminal
+## Run the React and FastAPI console
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Install Node.js and npm as well. In a fresh checkout, create the environment file, then install dependencies.
+
+```cmd
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e ".[test]" -r requirements.txt
+npm --prefix frontend ci
+copy .env.example .env
 ```
 
-Start the frontend in another terminal
+The example enables offline demo mode. For Groq in FastAPI, set `DEMO_MODE=false`, `GROQ_API_KEY`, and `GROQ_MODEL` in your local `.env`. For PostgreSQL, set `DATABASE_URL`. The first vector search may download the embedding model.
 
-```powershell
+Start the backend in one CMD window
+
+```cmd
+.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Start the frontend in another CMD window
+
+```cmd
 npm --prefix frontend run dev
 ```
 
-Open the URL printed by Vite. Generate a plan for the prefilled instruction, then approve it to see the brief. Project notes can be added from the sidebar. API documentation is available at http://127.0.0.1:8000/docs.
+Open the URL printed by Vite. API documentation is at [localhost:8000/docs](http://127.0.0.1:8000/docs).
 
-## Further documentation
+## Verify and troubleshoot
+
+- Run backend tests with `.venv\Scripts\python.exe -m pytest -q` and build the frontend with `npm --prefix frontend run build`.
+- In Supabase Table Editor, select `agentflow_streamlit_demo` to view `documents` and `workflows`.
+- Check the Groq Console usage timestamps and model after generating and approving a fresh workflow. A completed row alone does not identify the inference provider.
+- If the app sleeps, open its URL and use Streamlit's wake-up prompt. The [scheduled availability check](.github/workflows/streamlit-uptime.yml) runs every six hours and cannot guarantee continuous uptime.
+- For configuration errors, check the app's Streamlit Secrets and reboot after changes. For rate limits, wait before retrying.
+
+## Documentation
+
+- [End-to-end guide and PDF generation](docs/working-guide.md)
 - [Architecture](docs/architecture.md)
 - [API reference](docs/api.md)
-- [Supabase setup and migration](docs/supabase.md)
 - [Streamlit deployment](docs/streamlit.md)
+- [Supabase setup and migration](docs/supabase.md)
 - [Usage and troubleshooting](docs/usage.md)
-- [Run and build the local release](docs/run-release.md)
+- [Local release](docs/run-release.md)
 - [Codex Challenge evidence](docs/evidence-pack/)
 
-## Checks
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-npm --prefix frontend run build
+### Generate the PDF guide
+
+The editable guide is [docs/working-guide.md](docs/working-guide.md). From the project root, install the optional PDF dependency and render the guide.
+
+```cmd
+.venv\Scripts\python.exe -m pip install reportlab
+.venv\Scripts\python.exe scripts\generate_guide.py
 ```
 
-## Project status and roadmap
-The local application is implemented. Backend tests, frontend builds, and GitHub Actions checks have passed. A live Groq workflow and the browser demo flow were also verified. The challenge stages are Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Stage-specific evidence is in `docs/evidence-pack/`.
+The PDF is written to `output/pdf/agentflow-ai-working-guide.pdf`. Generated PDFs stay outside Git.
 
-## Local data
-SQLite data is created under `runtime-data/` by default. Set `DATABASE_URL` to use Supabase PostgreSQL instead. The vector index is rebuilt from stored notes during retrieval. The offline demo uses deterministic text ranking and does not call Groq or load an embedding model.
+## Project status
 
-Run one backend process per local database. On startup, workflows left running by an interrupted process are marked failed so a new plan can be created.
+The supported workflow retrieves notes and produces a brief after approval. Execution is synchronous. The public demo has shared history and no per-user accounts. GitHub Actions runs tests and builds the frontend and release archive.

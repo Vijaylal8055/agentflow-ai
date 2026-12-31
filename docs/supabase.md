@@ -29,4 +29,4 @@ Normal tests use temporary SQLite databases. To run the PostgreSQL integration t
 
 The application currently supports one backend process per database. A live Supabase project connection requires your project configuration.
 
-The [PostgreSQL CI run](https://github.com/Vijaylal8055/agentflow-ai/actions/runs/52893952323) passed 12 tests, including PostgreSQL persistence and SQLite-to-PostgreSQL copying. This used a disposable PostgreSQL service. A hosted Supabase connection has not been tested yet.
+The [PostgreSQL CI run](https://github.com/Vijaylal8055/agentflow-ai/actions/runs/52893952323) passed 12 tests, including PostgreSQL persistence and SQLite-to-PostgreSQL copying. This used a disposable PostgreSQL service. For the hosted Streamlit demo, select `agentflow_streamlit_demo` in the Supabase Table Editor to view saved notes and workflows.
