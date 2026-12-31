@@ -3,3 +3,4 @@ pydantic-settings>=2.6,<3
 SQLAlchemy>=2.0,<3
 psycopg[binary]>=3.2,<4
 langgraph>=0.2,<2
+groq>=0.13,<1

@@ -24,4 +24,15 @@ Example secret format, with a placeholder
 DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/postgres"
 ```
 
-The demo shares notes and workflow history with visitors. Use sample data only. The Streamlit interface does not use live Groq inference. The React and FastAPI interface remains available separately.
+The demo shares notes and workflow history with visitors. Use sample data only. The React and FastAPI interface remains available separately.
+
+## Live Groq inference
+
+Add the following entries to the existing Streamlit Cloud Secrets alongside `DATABASE_URL`.
+
+```toml
+GROQ_API_KEY = "your_groq_api_key"
+GROQ_MODEL = "openai/gpt-oss-20b"
+```
+
+The model defaults to `openai/gpt-oss-20b` when omitted. Generating a plan sends the instruction to Groq. Approving a workflow sends the selected notes and instruction. Without a key, the app uses deterministic demo inference. Retrieval in the Streamlit interface uses the lightweight demo retriever.

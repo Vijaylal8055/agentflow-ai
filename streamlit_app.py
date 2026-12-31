@@ -1,7 +1,7 @@
 import streamlit as st
 
 from backend.core.config import Settings
-from backend.core.demo_service import create_demo_service
+from backend.core.demo_service import create_streamlit_service
 from backend.core.models import DocumentInput, WorkflowError
 from backend.core.service import ConflictError, NotFoundError
 
@@ -16,23 +16,33 @@ def get_service():
     settings = Settings()
     try:
         cloud_url = st.secrets.get("DATABASE_URL", "")
+        groq_key = st.secrets.get("GROQ_API_KEY", "")
+        groq_model = st.secrets.get("GROQ_MODEL", "")
     except FileNotFoundError:
-        cloud_url = ""
+        cloud_url, groq_key, groq_model = "", "", ""
+    groq_key = groq_key or settings.groq_api_key
+    groq_model = groq_model or settings.groq_model or "openai/gpt-oss-20b"
     settings = settings.model_copy(update={
         "database_url": cloud_url or settings.database_url,
         "database_schema": "agentflow_streamlit_demo",
-        "demo_mode": True,
+        "groq_api_key": groq_key,
+        "groq_model": groq_model,
+        "demo_mode": not bool(groq_key),
     })
-    return create_demo_service(settings), bool(settings.database_url)
+    return create_streamlit_service(settings), bool(settings.database_url), bool(groq_key)
 
 
 try:
-    service, using_postgres = get_service()
+    service, using_postgres, using_groq = get_service()
 except Exception:
     st.error("The database could not be opened. Check the deployment's database configuration.")
     st.stop()
 
 st.caption("Storage: Supabase PostgreSQL" if using_postgres else "Storage: local SQLite · cloud data may be temporary")
+if using_groq:
+    st.info("Live Groq inference is enabled. Generating a plan sends your instruction to Groq. Approving a run sends selected notes to Groq. Use sample data only.")
+else:
+    st.caption("Inference: demo mode · configure GROQ_API_KEY in Streamlit Secrets to enable Groq.")
 workflow_tab, notes_tab = st.tabs(["Workflows", "Project notes"])
 
 with workflow_tab:
