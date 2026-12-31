@@ -36,3 +36,9 @@ This is a summary of visible activity, not a full conversation transcript. No to
 - Built and smoke-tested the extracted local release successfully.
 - The user requested publication under Vijaylal8055 only.
 - GitHub sign-in completed as Vijaylal8055 and the public agentflow-ai repository was created.
+
+## Stage 8 activity
+- The user approved automation.
+- Added a GitHub Actions workflow for tests, frontend build, release packaging, and artifact upload.
+- Local checks returned 9 passed, a successful frontend build, and a valid release ZIP.
+- GitHub CLI authorization was refreshed for workflow publication.
