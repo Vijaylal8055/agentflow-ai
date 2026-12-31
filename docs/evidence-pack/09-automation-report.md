@@ -11,6 +11,6 @@ It installs Python and Node dependencies, runs Pytest, builds the frontend, pack
 - Release packaging and ZIP verification completed successfully.
 
 ## GitHub verification
-The first remote workflow run is pending publication of the workflow. Record its result and link after GitHub completes it.
+The [first GitHub Actions run](https://github.com/Vijaylal8055/agentflow-ai/actions/runs/52892193380) completed successfully for commit `bd67e72`. Dependency installation, backend tests, frontend build, release packaging, ZIP verification, and artifact upload all succeeded.
 
 Live Groq inference and interactive browser verification remain unverified. The CI tests use the local demo implementation.
